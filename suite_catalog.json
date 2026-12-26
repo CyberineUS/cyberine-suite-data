@@ -12,7 +12,10 @@
       "counts": ["Call History", "Whitelisted", "SpamListed", "Blocklisted"],
       "version_name": "1.0",
       "version_code": 11,
-      "icon_version": 1
+      "icon_version": 1,
+      "newer_from_code": 15,
+      "newer_subtitle": "Scam Protection App",
+      "newer_summary": "Flags scam calls and texts, and lets family look out for each other."
     },
     {
       "id": "monitor",
