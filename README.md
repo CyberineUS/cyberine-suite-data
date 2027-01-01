@@ -21,6 +21,7 @@ The list of apps in the suite, shown on each app's CYBERINE Apps Toolkit page.
 | `tools[].version_code` | Optional. The newest release's `versionCode`. When it is greater than the installed app's code, the card says "Update ready" and offers an Update button that opens Google Play. Raise it only when that build is live on Play. |
 | `tools[].model_label` | Optional. The newest model as shown to the user (Sensor Watch only). |
 | `tools[].model_version` | Optional. The newest model's number, compared with the model in use (Sensor Watch only). |
+| `tools[].icon_version` | Optional. The number of the app's hosted icon in `icons/`. An app fetches the icon only when it keeps none for that app or this number differs from the one it kept, so raise it whenever the icon file changes. Without it, no hosted icon is used for the app. |
 | `tools[].newer_from_code` | Optional. The `versionCode` at which the app's later wording starts, for an app whose later releases do a different job. |
 | `tools[].newer_subtitle` | Optional. The second heading line from that release on. |
 | `tools[].newer_summary` | Optional. The sentence about the app from that release on. |
@@ -30,6 +31,10 @@ Rules the apps apply: `version` must not be raised above 2 (an unknown format ve
 Hosted `name`, `subtitle`, `summary` and `counts` override the apps' built-in text, so a change here shows on every card in every app at its next refresh (at most once a day; the GitHub raw host caches for about five minutes).
 
 A card uses the `newer_` wording when the release it is about is at `newer_from_code` or above: the release installed on the phone, or `version_code` when the app is not installed. A phone on an earlier release keeps `subtitle` and `summary`, so those two must go on describing the earlier release. Apps that do not know the `newer_` keys ignore them and show `subtitle` and `summary` for every release.
+
+## icons/
+
+One square PNG per app, named `<tools[].id>.png`. A card shows it when that app is not installed; an installed app shows its own launcher icon. The apps fetch icons with the daily catalog check.
 
 Adding an app to the suite means adding one entry here. Nothing changes in the apps already installed: they show the new entry on their next catalog refresh.
 
